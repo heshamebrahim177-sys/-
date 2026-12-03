@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>حمل لعبتك | ألعابك في مكان واحد</title>
+  <style>
+    :root{--bg:#090d18;--panel:#111a2b;--panel2:#17233a;--text:#f4f7ff;--muted:#a8b4ca;--accent:#7c5cff;--accent2:#20d6b5;--line:rgba(255,255,255,.09)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 15% 0%,#25204d 0,transparent 35%),radial-gradient(ellipse at 90% 20%,#103b45 0,transparent 30%),var(--bg);color:var(--text);min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1100px,92%);margin:auto}
+    header{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:900}
+    .logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#24cbb4);font-size:25px;box-shadow:0 8px 30px #604bdb55}
+    .tag{color:var(--muted);font-size:13px}
+    .hero{text-align:center;padding:64px 12px 38px}
+    .pill{display:inline-block;padding:8px 14px;border:1px solid #8c78ff66;border-radius:30px;color:#c8bdff;background:#7c5cff18;font-size:13px}
+    h1{font-size:clamp(34px,7vw,58px);margin:18px 0 12px;line-height:1.2}
+    h1 span{background:linear-gradient(90deg,#a99aff,#36e0c1);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);font-size:16px;line-height:1.9;max-width:620px;margin:0 auto}
+    .tools{display:flex;gap:12px;margin:22px auto 28px;max-width:680px}
+    .search{flex:1;min-width:0;background:#111a2b;border:1px solid var(--line);border-radius:14px;padding:15px 17px;color:var(--text);font:inherit;outline:none}
+    .search:focus{border-color:#8c78ff}
+    .count{color:var(--muted);font-size:13px;align-self:center;white-space:nowrap}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 16px}
+    .section-title h2{font-size:22px;margin:0}
+    .section-title span{font-size:13px;color:var(--muted)}
+    .games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:58px}
+    .game{background:linear-gradient(160deg,#17233a,#101827);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s;min-width:0}
+    .game:hover{transform:translateY(-4px);border-color:#8c78ff88;box-shadow:0 16px 40px #0005}
+    .cover{height:155px;display:grid;place-items:center;background:linear-gradient(135deg,#31265f,#14505a);font-size:54px;position:relative}
+    .cover img{width:100%;height:100%;object-fit:cover}
+    .category{position:absolute;top:12px;right:12px;background:#090d18cc;border:1px solid #ffffff22;border-radius:20px;padding:6px 10px;font-size:11px}
+    .info{padding:17px}
+    .info h3{margin:0 0 8px;font-size:19px}
+    .info p{margin:0;color:var(--muted);font-size:13px;line-height:1.8;min-height:46px}
+    .download{display:block;text-align:center;margin-top:15px;padding:12px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#5b7cff);font-weight:800}
+    .download:hover{filter:brightness(1.12)}
+    .empty{grid-column:1/-1;text-align:center;border:1px dashed #ffffff30;border-radius:18px;padding:38px 16px;color:var(--muted);line-height:2}
+    footer{border-top:1px solid var(--line);padding:22px 0 30px;text-align:center;color:var(--muted);font-size:12px}
+    @media(max-width:800px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:540px){.games{grid-template-columns:1fr}.cover{height:175px}.hero{padding-top:48px}.tools{flex-direction:column}.count{align-self:flex-start}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><div class="logo">🎮</div><div>حمل لعبتك<div class="tag">عالم الألعاب في مكان واحد</div></div></div>
+      <div class="tag">بوابتك للألعاب</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">🎯 اكتشف لعبتك القادمة</div>
+      <h1>كل ألعابك في <span>مكان واحد</span></h1>
+      <p>تصفح الألعاب واختر لعبتك المفضلة، واضغط على زر التحميل للانتقال إلى رابطها.</p>
+      <div class="tools">
+        <input id="search" class="search" type="search" placeholder="ابحث عن لعبة..." aria-label="ابحث عن لعبة">
+        <div class="count" id="count"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title"><h2>🎮 الألعاب المتاحة</h2><span>يتم إضافة ألعاب جديدة باستمرار</span></div>
+      <div class="games" id="games"></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="year"></span> حمل لعبتك — جميع الحقوق محفوظة</div></footer>
+
+  <script>
+    /*
+      لإضافة لعبة جديدة: انسخ نموذجًا من النماذج بالأسفل وضعه داخل قائمة games.
+      غيّر name و description و category و emoji و image و link.
+      image اختياري: اكتب رابط صورة اللعبة، أو اتركه فارغًا لعرض الرمز التعبيري.
+      link يجب أن يكون رابط التحميل أو الصفحة الرسمية للعبة.
+    */
+    const games = [
+      // مثال:
+      // {
+      //   name: "اسم اللعبة",
+      //   description: "اكتب وصفًا قصيرًا للعبة هنا.",
+      //   category: "أكشن",
+      //   emoji: "🕹️",
+      //   image: "",
+      //   link: "https://example.com"
+      // }
+    ];
+
+    const gamesBox = document.getElementById("games");
+    const search = document.getElementById("search");
+    const count = document.getElementById("count");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function renderGames(term = "") {
+      const filtered = games.filter(game =>
+        `${game.name} ${game.description} ${game.category}`.toLowerCase().includes(term.trim().toLowerCase())
+      );
+      count.textContent = `عدد الألعاب: ${filtered.length}`;
+      if (!filtered.length) {
+        gamesBox.innerHTML = `<div class="empty">${games.length ? "لا توجد لعبة تطابق بحثك." : "قريبًا ستجد هنا ألعابًا جديدة!<br>سيتم إضافة الألعاب وروابطها بواسطة إدارة الموقع."}</div>`;
+        return;
+      }
+      gamesBox.innerHTML = filtered.map(game => {
+        const cover = game.image
+          ? `<img src="${escapeHTML(game.image)}" alt="${escapeHTML(game.name)}" loading="lazy">`
+          : `<span>${escapeHTML(game.emoji || "🎮")}</span>`;
+        return `<article class="game">
+          <div class="cover">${cover}<span class="category">${escapeHTML(game.category || "لعبة")}</span></div>
+          <div class="info">
+            <h3>${escapeHTML(game.name)}</h3>
+            <p>${escapeHTML(game.description || "اكتشف اللعبة الآن.")}</p>
+            <a class="download" href="${safeURL(game.link)}" target="_blank" rel="noopener noreferrer">تحميل اللعبة ↗</a>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      }[char]));
+    }
+    function safeURL(value) {
+      try {
+        const url = new URL(value);
+        return ["https:", "http:"].includes(url.protocol) ? escapeHTML(url.href) : "#";
+      } catch { return "#"; }
+    }
+
+    search.addEventListener("input", event => renderGames(event.target.value));
+    renderGames();
+  </script>
+</body>
+</html>
