@@ -193,7 +193,7 @@
       event.preventDefault();
       const link = document.getElementById("gameLink").value.trim();
       const image = document.getElementById("gameImage").value.trim();
-      if (!/^https?:\\/\\//i.test(link) || (image && !/^https?:\\/\\//i.test(image))) {
+      if (!/^https?:\/\//i.test(link) || (image && !/^https?:\/\//i.test(image))) {
         alert("من فضلك اكتب روابط صحيحة تبدأ بـ https:// أو http://");
         return;
       }
